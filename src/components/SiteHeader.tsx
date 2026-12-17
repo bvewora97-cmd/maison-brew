@@ -1,0 +1,4 @@
+"use client";
+import Link from "next/link";import {useState} from "react";import {useCart} from "@/context/cart-context";
+const links=[{href:"/shop",label:"Shop"},{href:"/craft",label:"Our craft"},{href:"/story",label:"Our story"},{href:"/journal",label:"Journal"}];
+export function SiteHeader(){const [open,setOpen]=useState(false);const {count}=useCart();return <header className="site-header"><Link className="wordmark" href="/" aria-label="Maison Brew home">MAISON <i>BREW</i><span>ROASTED AFTER DARK</span></Link><button className="menu-toggle" aria-expanded={open} aria-label="Toggle navigation" onClick={()=>setOpen(!open)}>{open?"Close":"Menu"}</button><nav className={open?"nav-links is-open":"nav-links"} aria-label="Main navigation">{links.map(l=><Link key={l.href} href={l.href} onClick={()=>setOpen(false)}>{l.label}</Link>)}<Link className="cart-link" href="/cart" onClick={()=>setOpen(false)}>Bag <span>{count}</span></Link></nav></header>}
